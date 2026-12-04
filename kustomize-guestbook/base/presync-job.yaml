@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pre-deploy-check
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  template:
+    spec:
+      containers:
+        - name: check
+          image: busybox:1.36
+          command: ["sh", "-c", "echo 'Running pre-sync validation...'; sleep 5; echo 'Validation passed!'"]
+      restartPolicy: Never
+  backoffLimit: 1
