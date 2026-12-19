@@ -6,8 +6,10 @@ resources:
   - guestbook-ui-deployment.yaml
   - guestbook-ui-svc.yaml
 
+commonAnnotations:
+  rollout-version: "v2"
+
 images:
   - name: gcr.io/google-samples/gb-frontend
     newName: nginx
     newTag: 1.27-alpine
-
